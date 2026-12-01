@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tienes una invitación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: tierno, íntimo, con un punto de juego.
+IDEA: un sobre lacrado que se abre y deja salir una tarjeta de invitación.
+PICTURE: el sobre con su lacre ocupa el centro; al abrirlo sube la tarjeta.
+COLOUR and TYPE: granate profundo de fondo, rosa empolvado del papel, lacre dorado; Gloock + DM Sans + Caveat para la nota a mano.
+LAYOUT: un solo objeto centrado en una pantalla, igual en móvil.
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#6b1a35,#3a0d1d);--bg2:light-dark(#4d1026,#24070f);
+  --paper:#fbe9e4;--paper2:#f2cfc8;--ink:#3b0f1f;--soft:#7a4152;
+  --gold:#e9a93a;--gold2:#b87a17;--light:#fff4ef}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--light);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;
+  background:radial-gradient(120% 90% at 50% 20%,var(--bg) 0%,var(--bg2) 100%);
+  display:grid;place-items:center;min-height:100svh;padding:24px 16px}
+.stage{width:min(440px,100%);display:grid;justify-items:center;gap:22px;text-align:center}
+.hint{font-size:15px;opacity:.85;margin:0;transition:opacity .4s}
+h1{font-family:Gloock,Georgia,serif;font-weight:400;font-size:clamp(32px,8vw,44px);line-height:1.05;margin:0;text-wrap:balance}
+
+/* sobre */
+.env{position:relative;width:100%;aspect-ratio:1.45;margin-top:min(38vw,150px);perspective:900px}
+.back{position:absolute;inset:0;background:var(--paper2);border-radius:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.card{position:absolute;left:6%;right:6%;top:6%;height:88%;background:var(--paper);color:var(--ink);border-radius:8px;
+  padding:22px 20px;transition:transform .9s cubic-bezier(.2,.8,.2,1) .35s,height .6s;z-index:1;overflow:hidden;
+  box-shadow:0 2px 0 rgba(0,0,0,.05)}
+.card .who{font-family:Caveat,cursive;font-size:30px;line-height:1;color:var(--soft);margin:0 0 6px}
+.card h2{font-family:Gloock,Georgia,serif;font-weight:400;font-size:clamp(26px,6.4vw,32px);line-height:1.08;margin:0 0 12px;text-wrap:balance}
+.front{position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:10px;overflow:hidden}
+.front::before,.front::after{content:"";position:absolute;bottom:0;width:60%;height:100%;background:var(--paper2)}
+.front::before{left:0;clip-path:polygon(0 0,100% 58%,100% 100%,0 100%);background:#efc3bb}
+.front::after{right:0;clip-path:polygon(100% 0,0 58%,0 100%,100% 100%);background:#ecbcb3}
+.bottom{position:absolute;inset:0;z-index:3;pointer-events:none;background:#f6d5ce;clip-path:polygon(0 100%,50% 50%,100% 100%);border-radius:0 0 10px 10px}
+.flap{position:absolute;left:0;right:0;top:0;height:62%;z-index:4;transform-origin:top;transition:transform .6s ease,z-index 0s .3s;
+  background:linear-gradient(#f8dbd4,#eebfb6);clip-path:polygon(0 0,100% 0,50% 100%)}
+.seal{position:absolute;left:50%;top:62%;z-index:5;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:0;cursor:pointer;
+  background:radial-gradient(circle at 35% 30%,#ffd98a,var(--gold) 45%,var(--gold2));box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 -3px 6px rgba(0,0,0,.2);
+  display:grid;place-items:center;transition:transform .3s,opacity .3s;animation:beat 1.8s ease-in-out infinite}
+.seal svg{width:34px;height:34px}
+.seal:focus-visible{outline:3px solid var(--light);outline-offset:4px}
+@keyframes beat{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.07)}}
+
+/* abierto */
+.open .flap{transform:rotateX(180deg);z-index:0}
+.open .seal{opacity:0;pointer-events:none;animation:none}
+.open .card{transform:translateY(-62%);height:150%;z-index:6}
+.open + .hint{opacity:0}
+
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px;text-align:left;font-size:16px}
+dt{color:var(--soft);font-size:13px;padding-top:2px}
+dd{margin:0;font-weight:600}
+.note{font-family:Caveat,cursive;font-size:22px;line-height:1.2;color:var(--soft);margin:0 0 14px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;min-height:48px}
+button.b{font:600 16px "DM Sans",sans-serif;min-height:46px;padding:0 22px;border-radius:999px;cursor:pointer;border:2px solid var(--ink);transition:transform .25s}
+.yes{background:var(--ink);color:var(--paper)}
+.no{background:transparent;color:var(--ink)}
+button.b:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.yes:hover{transform:scale(1.05)}
+.done{display:none}
+.accepted .ask{display:none}.accepted .done{display:block}
+.done p{margin:0}
+a.wa{display:inline-flex;align-items:center;gap:8px;margin-top:16px;text-decoration:none;font:600 16px "DM Sans",sans-serif;min-height:46px;padding:0 22px;border-radius:999px;background:#1f7a4d;color:#fff;border:2px solid #1f7a4d}
+a.wa:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+a.wa svg{width:20px;height:20px;flex:none}
+.sample{font-size:13px;opacity:.6;margin:0}
+
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+.hearts span{position:absolute;top:-40px;color:var(--gold);animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(260deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:380px){.card{padding:18px 14px}dl{font-size:15px}}
+</style>
+</head>
+<body>
+<main class="stage">
+  <h1>Laura, tienes correo</h1>
+  <div class="env" id="env">
+    <div class="back"></div>
+    <article class="card" aria-live="polite">
+      <p class="who">Para ti, de Juan</p>
+      <h2>Te invito a una cita sorpresa</h2>
+      <div class="ask">
+        <dl>
+          <dt>Cuándo</dt><dd>Sábado 12 de diciembre</dd>
+          <dt>Hora</dt><dd>19:30 · te recojo en casa</dd>
+          <dt>Dónde</dt><dd>Es sorpresa</dd>
+          <dt>Ropa</dt><dd>Cómoda</dd>
+        </dl>
+        <p class="note">Solo tienes que decir que sí. Del resto me encargo yo.</p>
+        <div class="btns" id="btns">
+          <button class="b yes" id="yes" type="button">Sí, acepto</button>
+          <button class="b no" id="no" type="button">Me lo pienso</button>
+        </div>
+      </div>
+      <div class="done">
+        <p class="note" style="font-size:28px;margin-bottom:8px">¡Trato hecho!</p>
+        <p>Guarda la fecha. Te recojo el sábado a las 19:30.</p>
+        <a class="wa" id="wa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.600.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+          Díselo a Juan por WhatsApp
+        </a>
+      </div>
+    </article>
+    <div class="front"></div>
+    <div class="bottom"></div>
+    <div class="flap"></div>
+    <button class="seal" id="seal" type="button" aria-label="Abrir la invitación">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#6b1a35" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.8 6.6 4.8c2.1 0 3.6 1.2 4.4 2.6.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.6 4.2 7C19.5 16.4 12 21 12 21z"/></svg>
+    </button>
+  </div>
+  <p class="hint" id="hint">Toca el lacre para abrirla</p>
+</main>
+<div class="hearts" id="hearts"></div>
+<script>
+{
+  const env=document.getElementById('env'),seal=document.getElementById('seal'),hint=document.getElementById('hint');
+  const no=document.getElementById('no'),yes=document.getElementById('yes'),btns=document.getElementById('btns');
+  const card=env.querySelector('.card');
+  // Número de Juan con prefijo de país, sin + ni espacios
+  const PHONE='34622769884';
+  const MSG='¡Sí, acepto la cita sorpresa del sábado! Ya estoy deseando que llegue ❤️';
+  document.getElementById('wa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(MSG);
+  seal.addEventListener('click',()=>{env.classList.add('open');hint.style.opacity=0;setTimeout(()=>yes.focus({preventScroll:true}),1200)});
+  const msgs=['¿Seguro?','Piénsalo mejor','No te escapas','Ya casi…'];
+  let n=0;
+  const dodge=e=>{
+    if(e)e.preventDefault();
+    const bw=btns.clientWidth,w=no.offsetWidth;
+    no.style.position='absolute';
+    no.style.left=Math.max(0,Math.random()*(bw-w))+'px';
+    no.style.top=(Math.random()>.5?52:-52)+'px';
+    no.textContent=msgs[n++%msgs.length];
+    if(n>=6){no.remove()}
+  };
+  no.addEventListener('mouseenter',dodge);
+  no.addEventListener('click',dodge);
+  no.addEventListener('touchstart',dodge,{passive:false});
+  yes.addEventListener('click',()=>{
+    card.classList.add('accepted');
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const h=document.getElementById('hearts');
+    for(let i=0;i<40;i++){
+      const s=document.createElement('span');
+      s.textContent='♥';
+      s.style.left=Math.random()*100+'vw';
+      s.style.fontSize=(14+Math.random()*24)+'px';
+      s.style.animationDuration=(2.5+Math.random()*3)+'s';
+      s.style.animationDelay=(Math.random()*1.2)+'s';
+      h.appendChild(s);
+    }
+    setTimeout(()=>{h.innerHTML=''},7000);
+  });
+}
+</script>
+</body>
+</html>
